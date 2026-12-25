@@ -32,8 +32,8 @@
         <a href="home.html" class="brand">🎓 UAP Question Archive</a>
 
         <div class="nav-search">
-            <input type="text" id="siteSearch" placeholder="Search semester, subject...">
-            <div id="searchResults" class="search-results"></div>
+            <input type="search" id="siteSearch" placeholder="Search courses, codes, semesters..." aria-label="Search courses, course codes, semesters and exams" aria-controls="searchResults" aria-expanded="false" autocomplete="off" spellcheck="false">
+            <div id="searchResults" class="search-results" aria-live="polite" aria-label="Search suggestions"></div>
         </div>
 
         <button type="button" class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false">
@@ -66,7 +66,7 @@
     <div class="notes-toolbar">
         <label class="notes-search" for="noteSearch">
             <span class="notes-search-icon" aria-hidden="true">⌕</span>
-            <input type="search" id="noteSearch" placeholder="Search notes by title, subject, author or batch…" aria-label="Search notes by title, subject, author or batch" data-i18n-placeholder="notes.search.placeholder">
+            <input type="search" id="noteSearch" placeholder="Search notes by title, course code, subject, author or batch…" aria-label="Search notes by title, course code, subject, author, batch or semester" data-i18n-placeholder="notes.search.placeholder">
             <button type="button" id="noteSearchClear" class="notes-search-clear" aria-label="Clear notes search" hidden>Clear</button>
         </label>
         <select id="noteSemester">
@@ -107,6 +107,7 @@
     <p class="footer-tagline" data-i18n="footer.tagline">Previous questions, organized by semester &amp; batch.</p>
     <div class="footer-links">
         <a href="home.html" data-i18n="nav.home">Home</a>
+        
         <a href="about.html" data-i18n="nav.about">About</a>
         <a href="notes.html" data-i18n="nav.notes">Notes</a>
         <a href="gallery.html" data-i18n="nav.gallery">Gallery</a>
@@ -119,16 +120,16 @@
 <script>window.SITE_PREFIX = "";</script>
 <script src="firebase-config.js?v=30"></script>
 <script src="theme.js?v=30"></script>
-<script src="nav.js?v=30"></script>
+<script src="nav.js?v=35"></script>
 <script src="lang.js?v=31"></script>
-<script src="search-data.js?v=30"></script>
-<script src="search.js?v=30"></script>
+<script src="search-data.js?v=35"></script>
+<script src="search.js?v=35"></script>
 <script src="auth.js?v=31"></script>
 <script src="script.js?v=30"></script>
 <script src="pdf-viewer.js?v=30"></script>
 <script src="notes-data.js?v=30"></script>
 <script src="notes.js?v=30"></script>
-<script src="site-links.js?v=33"></script>
+
 </body>
 
 </html>

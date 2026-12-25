@@ -128,8 +128,20 @@
                '<b>' + title + '</b><br><small>' + sub + '</small></div>';
     }
 
+    function normalizeSearchText(value) {
+        return String(value == null ? "" : value)
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .toLowerCase()
+            .replace(/(\d)\.(\d)/g, "$1dot$2")
+            .replace(/[^\p{L}\p{N}]+/gu, " ")
+            .trim();
+    }
+
     function apply() {
-        var q    = (document.getElementById("noteSearch").value || "").trim().toLowerCase();
+        var q    = (document.getElementById("noteSearch").value || "").trim();
+        var normalizedQuery = normalizeSearchText(q);
+        var terms = normalizedQuery ? normalizedQuery.split(/\s+/) : [];
         var sem  = document.getElementById("noteSemester").value;
         var bat  = document.getElementById("noteBatch").value;
         var sort = document.getElementById("noteSort").value;
@@ -137,8 +149,15 @@
         view = all.filter(function (n) {
             if (sem && n.semester !== sem) return false;
             if (bat && String(n.batch) !== bat) return false;
-            if (!q) return true;
-            return [n.title, n.subject, n.author, n.batch, n.semester].join(" ").toLowerCase().indexOf(q) !== -1;
+            if (!normalizedQuery) return true;
+            var searchable = normalizeSearchText([
+                n.title, n.subject, n.author, n.batch, n.semester,
+                n.courseCode, n.courseName, n.code, n.description, n.tags
+            ].join(" "));
+            var compactSearchable = searchable.replace(/\s+/g, "");
+            return terms.every(function (term) {
+                return searchable.indexOf(term) !== -1 || compactSearchable.indexOf(term) !== -1;
+            });
         });
 
         view.sort(function (a, b) {
